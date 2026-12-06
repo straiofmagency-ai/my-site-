@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Olga Ioannidou 👑</title>
-  <meta name="description" content="Olga's private Telegram. Free to join for a limited time.">
+  <meta name="description" content="Το ιδιωτικό κανάλι της Olga. Δωρεάν είσοδος.">
   <meta property="og:title" content="Olga Ioannidou 👑">
-  <meta property="og:description" content="I post the things I can't post here… Free to join for a limited time.">
+  <meta property="og:description" content="Ό,τι δεν ανεβάζω στο Instagram… Δωρεάν είσοδος.">
   <meta property="og:image" content="https://olgaion.com/photo.jpg">
   <meta property="og:url" content="https://olgaion.com">
   <meta name="theme-color" content="#4a0010">
@@ -117,19 +117,25 @@
     .intro { color: var(--muted); font-size: 14px; margin-bottom: 30px; font-style: italic; opacity: .9; }
 
     /* ===== PREMIUM ΚΟΥΜΠΙ ===== */
-    .btn-wrap { animation: attention 3.2s ease-in-out infinite; }
+    .btn-wrap {
+      animation: attention 2.4s ease-in-out infinite;
+      transform-origin: center;
+      will-change: transform, filter;
+    }
+    /* βγαίνει έξω από την οθόνη → γυρνάει μέσα → ξανά → δυνατό shake */
     @keyframes attention {
-      0%   { transform: scale(1); }
-      15%  { transform: scale(1.07); }
-      30%  { transform: scale(1); }
-      45%  { transform: scale(1.07); }
-      60%  { transform: scale(1); }
-      66%  { transform: translateX(-7px) rotate(-2deg); }
-      70%  { transform: translateX(7px) rotate(2deg); }
-      74%  { transform: translateX(-6px) rotate(-1.5deg); }
-      78%  { transform: translateX(6px) rotate(1.5deg); }
-      82%  { transform: translateX(-3px) rotate(-.5deg); }
-      86%  { transform: translateX(0) rotate(0); }
+      0%   { transform: scale(1);    filter: drop-shadow(0 0 0 rgba(245,201,106,0)); }
+      12%  { transform: scale(1.16); filter: drop-shadow(0 18px 28px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(245,201,106,.7)); }
+      22%  { transform: scale(0.94); filter: drop-shadow(0 0 0 rgba(245,201,106,0)); }
+      32%  { transform: scale(1.12); filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(245,201,106,.6)); }
+      42%  { transform: scale(1); }
+      48%  { transform: scale(1.04) translateX(-12px) rotate(-4deg); }
+      53%  { transform: scale(1.04) translateX(12px)  rotate(4deg); }
+      58%  { transform: scale(1.04) translateX(-10px) rotate(-3deg); }
+      63%  { transform: scale(1.04) translateX(10px)  rotate(3deg); }
+      68%  { transform: scale(1.02) translateX(-6px)  rotate(-1.5deg); }
+      73%  { transform: scale(1.02) translateX(6px)   rotate(1.5deg); }
+      78%  { transform: scale(1)    translateX(0)     rotate(0); }
       100% { transform: scale(1); }
     }
     .btn {
@@ -153,7 +159,7 @@
       width: 50%; height: 100%;
       background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
       transform: skewX(-20deg);
-      animation: shine 3.2s ease-in-out infinite;
+      animation: shine 2.4s ease-in-out infinite;
     }
     @keyframes shine {
       0%, 55% { left: -75%; }
@@ -208,7 +214,7 @@
         </span>
         <span class="btn-text">
           <span class="badge">ΔΩΡΕΑΝ</span>
-          <span class="label">Μπες στο ιδιωτικό μου Telegram 🔥</span>
+          <span class="label">Μπες στο ιδιωτικό μου κανάλι 🔥</span>
         </span>
       </a>
     </div>
