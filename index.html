@@ -272,18 +272,18 @@
   </main>
 
   <script>
-    // ===== 18+ επιβεβαίωση =====
+    // ===== 18+ επιβεβαίωση: εμφανίζεται σε όλους, σε κάθε επίσκεψη =====
     (function () {
-      var KEY = 'olga_age_ok';
-      var ok = false;
-      try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
-      if (ok) document.body.classList.remove('locked');
+      document.body.classList.add('locked');
       document.getElementById('age-yes').addEventListener('click', function () {
-        try { localStorage.setItem(KEY, '1'); } catch (e) {}
         document.body.classList.remove('locked');
       });
       document.getElementById('age-no').addEventListener('click', function () {
         window.location.href = 'https://www.google.com';
+      });
+      // και όταν κάποιος γυρίσει πίσω στη σελίδα (κουμπί «πίσω»)
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) document.body.classList.add('locked');
       });
     })();
   </script>
