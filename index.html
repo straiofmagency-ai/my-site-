@@ -186,10 +186,59 @@
     @media (prefers-reduced-motion: reduce) {
       .btn-wrap, .btn::before, .avatar-ring { animation: none; }
     }
+    /* ===== 18+ ΕΠΙΒΕΒΑΙΩΣΗ ===== */
+    body.locked .card { filter: blur(14px); pointer-events: none; user-select: none; }
+    .age-gate {
+      position: fixed; inset: 0; z-index: 10;
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+      background: rgba(20,0,4,.55);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    body.locked .age-gate { display: flex; }
+    .age-box {
+      width: 100%; max-width: 360px; text-align: center;
+      padding: 30px 24px 24px; border-radius: 24px;
+      background: linear-gradient(180deg, #2a0008, #14000a);
+      border: 1px solid rgba(245,201,106,.45);
+      box-shadow: 0 25px 70px rgba(0,0,0,.7), 0 0 50px rgba(224,16,47,.3);
+      animation: popin .35s ease-out;
+    }
+    @keyframes popin { from { transform: scale(.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .age-badge {
+      width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 800; color: #2a0008;
+      background: linear-gradient(135deg, #fff1d6, var(--gold));
+      box-shadow: 0 0 25px rgba(245,201,106,.5);
+    }
+    .age-box h2 { font-size: 21px; margin-bottom: 8px; }
+    .age-box p { font-size: 14px; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+    .age-yes, .age-no {
+      display: block; width: 100%; border: 0; cursor: pointer;
+      font-family: inherit; font-size: 16px; font-weight: 800;
+      border-radius: 14px; padding: 15px;
+    }
+    .age-yes {
+      color: #fff; margin-bottom: 10px;
+      background: linear-gradient(135deg, #ff1f45, #a30019);
+      box-shadow: 0 0 0 2px var(--gold), 0 8px 24px rgba(224,16,47,.45);
+    }
+    .age-no { background: rgba(255,255,255,.08); color: var(--muted); font-weight: 600; }
   </style>
 </head>
-<body>
+<body class="locked">
   <canvas id="snow"></canvas>
+
+  <div class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title">
+    <div class="age-box">
+      <div class="age-badge">18+</div>
+      <h2 id="age-title">Είσαι 18 ετών και άνω;</h2>
+      <p>Η σελίδα απευθύνεται μόνο σε ενήλικες.<br>Επιβεβαίωσε την ηλικία σου για να συνεχίσεις.</p>
+      <button class="age-yes" type="button" id="age-yes">Ναι, είμαι 18+</button>
+      <button class="age-no" type="button" id="age-no">Όχι, έξοδος</button>
+    </div>
+  </div>
 
   <main class="card">
     <div class="avatar-wrap">
@@ -221,6 +270,23 @@
 
     <p class="footer">Μόνο 18+ · Δωρεάν είσοδος</p>
   </main>
+
+  <script>
+    // ===== 18+ επιβεβαίωση =====
+    (function () {
+      var KEY = 'olga_age_ok';
+      var ok = false;
+      try { ok = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      if (ok) document.body.classList.remove('locked');
+      document.getElementById('age-yes').addEventListener('click', function () {
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        document.body.classList.remove('locked');
+      });
+      document.getElementById('age-no').addEventListener('click', function () {
+        window.location.href = 'https://www.google.com';
+      });
+    })();
+  </script>
 
   <script>
     // ===== Χιονάκια =====
